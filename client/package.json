@@ -7,7 +7,7 @@
   "scripts": {
     "build": "vite build",
     "build-with-tsc": "vue-tsc --noEmit && vite build",
-    "dev": "vite --host --mode=development",
+    "dev": "vite",
     "preview": "vite preview"
   },
   "dependencies": {
