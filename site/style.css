@@ -18,59 +18,22 @@ body {
   line-height: 1.5;
 }
 
-/* Logo: the animated art is shown as a band. On wide screens the side panels
-   stretch the art's own left and right edge columns, so the moving horizon
-   continues all the way across the page. */
-.hero {
-  --w: min(100vw, 600px);
-  display: flex;
-  justify-content: center;
-  background: linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
-}
-
+/* Logo: a wide, centered animated image (its edges are extended copies of the
+   art's own edge columns), so the moving horizon runs across the whole page. */
 .hero-art {
-  flex: 0 0 var(--w);
-  width: var(--w);
-  aspect-ratio: 600 / 370;
-  overflow: hidden;
+  --w: min(100vw, 600px);
+  height: calc(var(--w) * 370 / 600);
+  background:
+    url("logo-wide.gif") center top / auto 100% no-repeat,
+    linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
 }
 
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  /* show rows 130 to 500 of the 600px-tall art */
-  margin-top: -21.667%;
-}
-
-.edge {
-  flex: 1 1 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.edge img {
-  position: absolute;
-  top: 0;
-  width: var(--w);
-  height: auto;
-  max-width: none;
-}
-
-.edge-left img {
-  left: 0;
-  transform-origin: 0 0;
-  transform: translateY(calc(var(--w) * -0.21667)) scaleX(300);
-}
-
-.edge-right img {
-  right: 0;
-  transform-origin: 100% 0;
-  transform: translateY(calc(var(--w) * -0.21667)) scaleX(300);
-}
-
-@media (max-width: 600px) {
-  .edge { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    background:
+      url("logo-wide.png") center top / auto 100% no-repeat,
+      linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
+  }
 }
 
 .title {
