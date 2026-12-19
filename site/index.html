@@ -16,10 +16,23 @@
 </head>
 <body>
   <header class="hero">
+    <!-- The side panels stretch the art's own edge columns so the horizon keeps moving in sync on wide screens. -->
+    <div class="edge edge-left" aria-hidden="true">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="logo.jpg">
+        <img src="logo.gif" width="600" height="600" alt="">
+      </picture>
+    </div>
     <div class="hero-art">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="logo.jpg">
         <img src="logo.gif" width="600" height="600" alt="A skeleton in a sun hat floating on a yellow ring, sipping a drink while a seagull watches">
+      </picture>
+    </div>
+    <div class="edge edge-right" aria-hidden="true">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="logo.jpg">
+        <img src="logo.gif" width="600" height="600" alt="">
       </picture>
     </div>
   </header>

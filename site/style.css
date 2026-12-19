@@ -18,19 +18,21 @@ body {
   line-height: 1.5;
 }
 
-/* Logo: the animated art is shown as a band. Its edges fade into a static
-   horizon so the page looks seamless on wide screens. */
+/* Logo: the animated art is shown as a band. On wide screens the side panels
+   stretch the art's own left and right edge columns, so the moving horizon
+   continues all the way across the page. */
 .hero {
+  --w: min(100vw, 600px);
+  display: flex;
+  justify-content: center;
   background: linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
 }
 
 .hero-art {
-  width: min(100%, 600px);
+  flex: 0 0 var(--w);
+  width: var(--w);
   aspect-ratio: 600 / 370;
-  margin: 0 auto;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
 .hero-art img {
@@ -39,6 +41,36 @@ body {
   height: auto;
   /* show rows 130 to 500 of the 600px-tall art */
   margin-top: -21.667%;
+}
+
+.edge {
+  flex: 1 1 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.edge img {
+  position: absolute;
+  top: 0;
+  width: var(--w);
+  height: auto;
+  max-width: none;
+}
+
+.edge-left img {
+  left: 0;
+  transform-origin: 0 0;
+  transform: translateY(calc(var(--w) * -0.21667)) scaleX(300);
+}
+
+.edge-right img {
+  right: 0;
+  transform-origin: 100% 0;
+  transform: translateY(calc(var(--w) * -0.21667)) scaleX(300);
+}
+
+@media (max-width: 600px) {
+  .edge { display: none; }
 }
 
 .title {
