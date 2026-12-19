@@ -1,9 +1,8 @@
 :root {
-  --deep: #123a3f;
-  --paper: #efe8d6;
-  --ink: #0e2a2e;
-  --flame: #ff6a3d;
-  --line: rgba(239, 232, 214, 0.22);
+  --yellow: #f1d685;
+  --black: #000;
+  /* where the horizon sits inside the hero art (112px of 356px) */
+  --horizon: 31.46%;
 }
 
 * { box-sizing: border-box; }
@@ -12,21 +11,43 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: var(--deep);
-  color: var(--paper);
+  background: var(--black);
+  color: var(--yellow);
   font-family: "Instrument Sans", system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.5;
 }
 
-.top {
-  padding: 3rem 1.5rem 2rem;
-  max-width: 40rem;
-  margin: 0 auto;
+/* Logo: a full-width horizon with the floating skeleton on top of it */
+.hero {
+  background: linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
+  overflow: hidden;
 }
 
-h1 {
+.hero-art {
+  display: block;
+  width: min(100%, 600px);
+  height: auto;
+  margin: 0 auto;
+  transform-origin: 50% 75%;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(2px) rotate(-1deg); }
+  50%      { transform: translateY(-7px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art { animation: none; }
+}
+
+.title {
   margin: 0;
+  padding: 1.5rem 1.5rem 0;
+  max-width: 43rem;
+  margin-left: auto;
+  margin-right: auto;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-weight: 500;
   font-size: 1.5rem;
@@ -34,7 +55,7 @@ h1 {
 }
 
 .section {
-  padding: 2.5rem 1.5rem 3rem;
+  padding: 2rem 1.5rem 3rem;
 }
 
 .section > * {
@@ -49,7 +70,7 @@ h1 {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-weight: 500;
   font-size: 1.125rem;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .drinks {
@@ -59,10 +80,8 @@ h1 {
   margin-bottom: 0;
 }
 
-.drink {
-  border-top: 1px solid var(--line);
-}
-.drink:last-child { border-bottom: 1px solid var(--line); }
+.drink { border-top: 1px solid rgba(241, 214, 133, 0.28); }
+.drink:last-child { border-bottom: 1px solid rgba(241, 214, 133, 0.28); }
 
 .drink-name {
   display: block;
@@ -79,25 +98,24 @@ summary.drink-name {
   list-style: none;
 }
 summary.drink-name::-webkit-details-marker { display: none; }
-summary.drink-name:focus-visible { outline: 3px solid var(--flame); outline-offset: 2px; }
+summary.drink-name:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
 .detail { padding: 0 0 1rem; max-width: 30rem; }
 .note { margin: 0 0 0.5rem; font-style: italic; }
 .ingredients { margin: 0; padding-left: 1.1rem; }
 
-/* Frahnk's Favorites: the loud half of the menu */
+/* Frahnk's Favorites: the loud half of the menu, flipped to yellow */
 .section.bold {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--yellow);
+  color: var(--black);
 }
-.section.bold .drink { border-color: rgba(14, 42, 46, 0.25); }
-.section.bold .drink-name { color: var(--ink); }
-.section.bold .section-name { opacity: 1; color: #b83a12; font-weight: 800; }
-.section.bold summary.drink-name:focus-visible { outline-color: var(--ink); }
+.section.bold .drink { border-color: rgba(0, 0, 0, 0.3); }
+.section.bold .section-name { opacity: 1; font-weight: 800; }
+.section.bold summary.drink-name:focus-visible { outline-color: var(--black); }
 
 .nojs { padding: 1.5rem; }
 
 @media (min-width: 48rem) {
-  .top { padding-top: 4.5rem; }
-  .section { padding-top: 3.5rem; padding-bottom: 4rem; }
+  .title { padding-top: 2.5rem; }
+  .section { padding-top: 3rem; padding-bottom: 4rem; }
 }
