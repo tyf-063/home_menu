@@ -1,8 +1,8 @@
 :root {
   --yellow: #f1d685;
   --black: #000;
-  /* where the horizon sits inside the hero art (112px of 356px) */
-  --horizon: 31.46%;
+  /* where the horizon sits inside the hero art (113.5px of 370px) */
+  --horizon: 30.68%;
 }
 
 * { box-sizing: border-box; }
@@ -18,28 +18,27 @@ body {
   line-height: 1.5;
 }
 
-/* Logo: a full-width horizon with the floating skeleton on top of it */
+/* Logo: the animated art is shown as a band. Its edges fade into a static
+   horizon so the page looks seamless on wide screens. */
 .hero {
   background: linear-gradient(var(--yellow) 0 var(--horizon), var(--black) var(--horizon) 100%);
-  overflow: hidden;
 }
 
 .hero-art {
-  display: block;
   width: min(100%, 600px);
-  height: auto;
+  aspect-ratio: 600 / 370;
   margin: 0 auto;
-  transform-origin: 50% 75%;
-  animation: float 5s ease-in-out infinite;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(2px) rotate(-1deg); }
-  50%      { transform: translateY(-7px) rotate(1deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-art { animation: none; }
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* show rows 130 to 500 of the 600px-tall art */
+  margin-top: -21.667%;
 }
 
 .title {

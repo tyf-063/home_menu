@@ -16,7 +16,12 @@
 </head>
 <body>
   <header class="hero">
-    <img class="hero-art" src="logo-character.png" width="600" height="356" alt="A skeleton in a sun hat floating on a yellow ring, sipping a drink while a seagull watches">
+    <div class="hero-art">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="logo.jpg">
+        <img src="logo.gif" width="600" height="600" alt="A skeleton in a sun hat floating on a yellow ring, sipping a drink while a seagull watches">
+      </picture>
+    </div>
   </header>
   <h1 id="title" class="title">House drinks</h1>
   <main id="menu"></main>
