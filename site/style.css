@@ -1,0 +1,103 @@
+:root {
+  --deep: #123a3f;
+  --paper: #efe8d6;
+  --ink: #0e2a2e;
+  --flame: #ff6a3d;
+  --line: rgba(239, 232, 214, 0.22);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--paper);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.top {
+  padding: 3rem 1.5rem 2rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.section {
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.section > * {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-name {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.125rem;
+  opacity: 0.75;
+}
+
+.drinks {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.drink {
+  border-top: 1px solid var(--line);
+}
+.drink:last-child { border-bottom: 1px solid var(--line); }
+
+.drink-name {
+  display: block;
+  padding: 0.7rem 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+summary.drink-name {
+  cursor: pointer;
+  list-style: none;
+}
+summary.drink-name::-webkit-details-marker { display: none; }
+summary.drink-name:focus-visible { outline: 3px solid var(--flame); outline-offset: 2px; }
+
+.detail { padding: 0 0 1rem; max-width: 30rem; }
+.note { margin: 0 0 0.5rem; font-style: italic; }
+.ingredients { margin: 0; padding-left: 1.1rem; }
+
+/* Frahnk's Favorites: the loud half of the menu */
+.section.bold {
+  background: var(--paper);
+  color: var(--ink);
+}
+.section.bold .drink { border-color: rgba(14, 42, 46, 0.25); }
+.section.bold .drink-name { color: var(--ink); }
+.section.bold .section-name { opacity: 1; color: #b83a12; font-weight: 800; }
+.section.bold summary.drink-name:focus-visible { outline-color: var(--ink); }
+
+.nojs { padding: 1.5rem; }
+
+@media (min-width: 48rem) {
+  .top { padding-top: 4.5rem; }
+  .section { padding-top: 3.5rem; padding-bottom: 4rem; }
+}

@@ -1,9 +1,17 @@
 # home_menu
 
-The goal of this project is to create a QR Code that guests can scan to see the menu of "house drinks" when visiting my home. 
+A QR code guests scan to see the menu of "house drinks" when visiting my home.
 
-The primary objectives are to:
+## Updating the menu
 
-1. Create a functional QR code that links to a website
-2. Design a simple yet attractive website that can easily be updated as the menu changes 
-3. Populate a database of cocktails to serve as the underlying data for the website
+Edit `site/menu.js` and commit. The site republishes automatically (about a minute).
+Add `ingredients: [...]` or `note: "..."` to a drink and guests can tap it to see more.
+
+## How it's published
+
+GitHub Pages serves the `site/` folder through `.github/workflows/pages.yml`.
+In the repo settings, Pages > Source must be set to **GitHub Actions**.
+
+## Old starter app
+
+`client/` is an unused Vue starter from earlier. It isn't part of the published site.
