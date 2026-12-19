@@ -16,7 +16,7 @@ window.MENU = {
         { name: "Daiquiri" },
         { name: "Margarita" },
         { name: "Negroni" },
-        { name: "Manhattan" },
+        { name: "Boulevardier" },
         { name: "Espresso Martini" }
       ]
     },
